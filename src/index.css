@@ -117,8 +117,20 @@ body,
 
 /* ===  Leaflet Map Overrides === */
 .leaflet-container {
-  background: hsl(224 22% 7%);
+  /* Misty sky base colour — matches KV background */
+  background: hsl(210 16% 60%);
   font-family: 'Inter', sans-serif;
+}
+
+/*
+  Tile filter — transform Voyager tiles into the KV "overcast sky" palette:
+  - Heavy desaturation → strip street colours
+  - Sepia + hue-rotate → push toward cool blue-grey
+  - Brightness down → achieve the moody, overcast feel
+  - Slight contrast reduction → soft, atmospheric
+*/
+.leaflet-tile-pane {
+  filter: grayscale(0.88) sepia(0.45) hue-rotate(178deg) brightness(0.58) contrast(0.9) saturate(1.3);
 }
 
 .leaflet-popup-content-wrapper {

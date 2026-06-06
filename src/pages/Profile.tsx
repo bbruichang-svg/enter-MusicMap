@@ -100,7 +100,7 @@ export default function Profile() {
                   scrollWheelZoom={false}
                   doubleClickZoom={false}
                 >
-                  <TileLayer url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png" />
+                  <TileLayer url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" />
                   {LOCATIONS.map((loc) => (
                     <CircleMarker
                       key={loc.id}

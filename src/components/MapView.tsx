@@ -51,7 +51,7 @@ export default function MapView({ onMarkerClick, selectedId }: MapViewProps) {
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
       />
       {LOCATIONS.map((loc) => {
         const checked = hasCheckedIn(loc.id);
