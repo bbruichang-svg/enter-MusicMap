@@ -9,21 +9,22 @@ interface MapViewProps {
 }
 
 function createCustomIcon(status: "unchecked" | "checked" | "hot", selected: boolean) {
-  const colors = {
-    unchecked: "#7c6fde",
-    checked: "#22c55e",
-    hot: "#f59e0b",
+  const configs = {
+    unchecked: { fill: "#8B5FBF", glow: "#8B5FBF", opacity: "0.8" },
+    checked:   { fill: "#4ade80", glow: "#4ade80", opacity: "0.9" },
+    hot:       { fill: "#D45E8A", glow: "#D45E8A", opacity: "1" },
   };
-  const color = colors[status];
-  const size = selected ? 40 : 32;
+  const c = configs[status];
+  const size = selected ? 44 : status === "hot" ? 36 : 30;
   const pulse = status === "hot" || selected;
 
   const svg = `
-    <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32">
-      ${pulse ? `<circle cx="16" cy="16" r="14" fill="${color}" opacity="0.2"/>` : ""}
-      <circle cx="16" cy="16" r="10" fill="${color}" opacity="0.25"/>
-      <circle cx="16" cy="16" r="7" fill="${color}"/>
-      <circle cx="16" cy="16" r="3" fill="white" opacity="0.9"/>
+    <svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 40 40">
+      ${pulse ? `<circle cx="20" cy="20" r="18" fill="${c.glow}" opacity="0.15"/>` : ""}
+      <circle cx="20" cy="20" r="13" fill="${c.fill}" opacity="0.22"/>
+      <circle cx="20" cy="20" r="8" fill="${c.fill}" opacity="${c.opacity}"/>
+      <circle cx="20" cy="20" r="3.5" fill="white" opacity="0.95"/>
+      ${selected ? `<circle cx="20" cy="20" r="8" fill="none" stroke="${c.glow}" stroke-width="2" opacity="0.7"/>` : ""}
     </svg>
   `;
 
@@ -37,11 +38,6 @@ function createCustomIcon(status: "unchecked" | "checked" | "hot", selected: boo
 
 // Fix leaflet default icon issue
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png",
-  iconUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png",
-  shadowUrl: "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png",
-});
 
 export default function MapView({ onMarkerClick, selectedId }: MapViewProps) {
   const { hasCheckedIn } = useCheckins();

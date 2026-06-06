@@ -1,6 +1,6 @@
 import { useState, lazy, Suspense } from "react";
 import "leaflet/dist/leaflet.css";
-import { Music2, Search } from "lucide-react";
+import { Music2 } from "lucide-react";
 import LocationCard from "@/components/LocationCard";
 import BottomNav from "@/components/BottomNav";
 import type { Location } from "@/data/locations";
@@ -13,19 +13,34 @@ export default function Index() {
   return (
     <div className="flex flex-col h-full w-full bg-background overflow-hidden">
       {/* Header */}
-      <div className="flex-shrink-0 flex items-center justify-between px-4 pt-4 pb-3 bg-background/80 backdrop-blur-sm border-b border-border/50 z-10">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center">
-            <Music2 className="w-4 h-4 text-primary" />
+      <div
+        className="flex-shrink-0 flex items-center justify-between px-5 pt-4 pb-3 z-10"
+        style={{
+          background: "linear-gradient(180deg, hsl(var(--background)) 60%, transparent)",
+        }}
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className="w-9 h-9 rounded-xl flex items-center justify-center"
+            style={{ background: "var(--gradient-bloom)", boxShadow: "var(--shadow-bloom)" }}
+          >
+            <Music2 className="w-4.5 h-4.5 text-white" />
           </div>
           <div>
-            <h1 className="text-foreground font-bold text-base leading-tight">Music Map</h1>
-            <p className="text-muted-foreground text-[10px] leading-tight">跟着歌词去旅行</p>
+            <h1 className="font-display font-semibold text-foreground text-lg leading-tight">
+              Music Map
+            </h1>
+            <p className="text-muted-foreground text-[10px] tracking-wide">跟着歌词去旅行</p>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 bg-muted/60 rounded-full px-3 py-1.5 border border-border/60">
-          <Search className="w-3.5 h-3.5 text-muted-foreground" />
-          <span className="text-muted-foreground text-xs">搜索地点或歌曲</span>
+
+        {/* Stats pill */}
+        <div
+          className="flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+          style={{ background: "var(--glass-bg)", border: "1px solid hsl(var(--glass-border))", backdropFilter: "blur(12px)" }}
+        >
+          <div className="w-1.5 h-1.5 rounded-full bg-primary animate-bloom-pulse" />
+          <span className="text-muted-foreground text-[11px] font-medium">20 个地点</span>
         </div>
       </div>
 
@@ -33,24 +48,24 @@ export default function Index() {
       <div className="flex-1 relative overflow-hidden">
         <Suspense
           fallback={
-            <div className="w-full h-full flex items-center justify-center bg-background">
-              <div className="text-center space-y-3">
-                <div className="w-10 h-10 rounded-full bg-primary/20 animate-pulse mx-auto" />
-                <p className="text-muted-foreground text-sm">加载地图中…</p>
+            <div className="w-full h-full flex flex-col items-center justify-center gap-4" style={{ background: "var(--gradient-subtle)" }}>
+              <div className="w-12 h-12 rounded-2xl animate-petal-float flex items-center justify-center" style={{ background: "var(--gradient-bloom)", boxShadow: "var(--shadow-bloom)" }}>
+                <Music2 className="w-5 h-5 text-white" />
               </div>
+              <p className="text-muted-foreground text-sm">地图加载中…</p>
             </div>
           }
         >
-          <MapView
-            onMarkerClick={setSelectedLocation}
-            selectedId={selectedLocation?.id}
-          />
+          <MapView onMarkerClick={setSelectedLocation} selectedId={selectedLocation?.id} />
         </Suspense>
 
         {/* Legend */}
-        <div className="absolute bottom-4 left-4 bg-card/90 backdrop-blur-sm border border-border rounded-xl px-3 py-2 flex flex-col gap-1.5 z-[400]">
+        <div
+          className="absolute bottom-4 left-4 rounded-2xl px-3 py-2.5 flex flex-col gap-2 z-[400]"
+          style={{ background: "hsl(var(--card) / 0.92)", backdropFilter: "blur(16px)", border: "1px solid hsl(var(--glass-border))" }}
+        >
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#7c6fde]" />
+            <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#8B5FBF" }} />
             <span className="text-muted-foreground text-[10px]">未打卡</span>
           </div>
           <div className="flex items-center gap-2">
@@ -58,24 +73,16 @@ export default function Index() {
             <span className="text-muted-foreground text-[10px]">已打卡</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-2.5 h-2.5 rounded-full bg-hot" />
+            <div className="w-2.5 h-2.5 rounded-full bg-primary" />
             <span className="text-muted-foreground text-[10px]">热门</span>
           </div>
-        </div>
-
-        {/* Location count */}
-        <div className="absolute top-3 right-3 bg-card/90 backdrop-blur-sm border border-border rounded-xl px-3 py-1.5 z-[400]">
-          <span className="text-foreground text-xs font-medium">20 个地点</span>
         </div>
       </div>
 
       {/* Location Card Overlay */}
       {selectedLocation && (
         <div className="flex-shrink-0 z-[500]">
-          <LocationCard
-            location={selectedLocation}
-            onClose={() => setSelectedLocation(null)}
-          />
+          <LocationCard location={selectedLocation} onClose={() => setSelectedLocation(null)} />
         </div>
       )}
 

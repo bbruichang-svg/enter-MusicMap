@@ -10,27 +10,22 @@ interface AchievementBadgeProps {
 
 export default function AchievementBadge({ location, unlocked, size = "md" }: AchievementBadgeProps) {
   return (
-    <div
-      className={cn(
-        "flex flex-col items-center gap-1.5 transition-all",
-        !unlocked && "opacity-40 grayscale"
-      )}
-    >
+    <div className={cn("flex flex-col items-center gap-1.5 transition-all duration-300", !unlocked && "opacity-35")}>
       <div
         className={cn(
-          "relative rounded-xl overflow-hidden border-2 transition-all",
+          "relative rounded-2xl overflow-hidden border-2 transition-all duration-300",
           size === "sm" ? "w-12 h-12" : "w-16 h-16",
-          unlocked ? "border-primary shadow-[0_0_12px_hsl(var(--primary)/0.4)]" : "border-border"
+          unlocked
+            ? "border-primary/70"
+            : "border-border"
         )}
+        style={unlocked ? { boxShadow: "var(--shadow-glow-pink)" } : undefined}
       >
-        <img
-          src={location.cover}
-          alt={location.name}
-          className="w-full h-full object-cover"
-        />
+        <img src={location.cover} alt={location.name} className="w-full h-full object-cover" />
+        {!unlocked && <div className="absolute inset-0 bg-background/50" />}
         {unlocked && (
-          <div className="absolute bottom-0.5 right-0.5">
-            <CheckCircle className="w-3.5 h-3.5 text-checked fill-checked/20" />
+          <div className="absolute bottom-0.5 right-0.5 w-4 h-4 rounded-full bg-checked flex items-center justify-center">
+            <CheckCircle className="w-2.5 h-2.5 text-white" />
           </div>
         )}
       </div>
